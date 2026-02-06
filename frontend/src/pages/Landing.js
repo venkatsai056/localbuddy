@@ -79,7 +79,7 @@ const Landing = () => {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 <Input
                   type="text"
-                  placeholder="Search for tacos, noodles, biryani..."
+                  placeholder="Search for pani puri, biryani, dosa, chaat..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="pl-10 h-12 rounded-full bg-card border-border"
