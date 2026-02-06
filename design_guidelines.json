@@ -1,0 +1,200 @@
+{
+  "identity": {
+    "name": "LocalBuddy",
+    "persona": "E1 - The Anti-AI Designer",
+    "vibe": "Urban Flavor - Energetic, Authentic, Street-Smart, Appetizing",
+    "core_principles": [
+      "Fusion over Imitation: Mix Street Art aesthetics with Clean Tech usability.",
+      "Emotion First: Every screen should make you hungry or excited to explore.",
+      "Content is King: Food photos are the heroes. UI recedes.",
+      "Zoom In: Macro shots of food for texture and taste appeal.",
+      "Negative Space: Don't clutter. Let the map and images breathe."
+    ]
+  },
+  "typography": {
+    "primary_font": "Barlow Condensed",
+    "secondary_font": "DM Sans",
+    "google_fonts_import": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;800&family=DM+Sans:wght@400;500;700&display=swap",
+    "usage": {
+      "headings": "font-family: 'Barlow Condensed', sans-serif; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase;",
+      "body": "font-family: 'DM Sans', sans-serif; font-weight: 400; line-height: 1.6;",
+      "ui_elements": "font-family: 'DM Sans', sans-serif; font-weight: 500; letter-spacing: -0.01em;"
+    }
+  },
+  "colors": {
+    "palette_strategy": "Spicy & Fresh - High contrast, appetizing, street-inspired.",
+    "light_theme": {
+      "background": "40 20% 97%",
+      "foreground": "20 10% 10%",
+      "card": "0 0% 100%",
+      "card_foreground": "20 10% 10%",
+      "popover": "0 0% 100%",
+      "popover_foreground": "20 10% 10%",
+      "primary": "25 95% 53%",
+      "primary_foreground": "0 0% 100%",
+      "secondary": "150 60% 40%",
+      "secondary_foreground": "0 0% 100%",
+      "muted": "30 20% 90%",
+      "muted_foreground": "25 10% 45%",
+      "accent": "45 90% 60%",
+      "accent_foreground": "20 10% 10%",
+      "destructive": "0 84.2% 60.2%",
+      "destructive_foreground": "0 0% 98%",
+      "border": "30 10% 85%",
+      "input": "30 10% 85%",
+      "ring": "25 95% 53%"
+    },
+    "dark_theme": {
+      "background": "240 10% 10%",
+      "foreground": "40 20% 97%",
+      "card": "240 10% 14%",
+      "card_foreground": "40 20% 97%",
+      "popover": "240 10% 14%",
+      "popover_foreground": "40 20% 97%",
+      "primary": "25 95% 53%",
+      "primary_foreground": "0 0% 100%",
+      "secondary": "150 50% 45%",
+      "secondary_foreground": "0 0% 100%",
+      "muted": "240 10% 20%",
+      "muted_foreground": "240 5% 65%",
+      "accent": "45 90% 60%",
+      "accent_foreground": "20 10% 10%",
+      "destructive": "0 62.8% 30.6%",
+      "destructive_foreground": "0 0% 98%",
+      "border": "240 10% 20%",
+      "input": "240 10% 20%",
+      "ring": "25 95% 53%"
+    },
+    "forbidden_colors": [
+      "#7351B7",
+      "#1B93A4"
+    ]
+  },
+  "visual_enhancers": {
+    "textures": {
+      "noise": "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E\")",
+      "paper": "Subtle paper grain overlay on light mode backgrounds."
+    },
+    "shadows": {
+      "card": "0 4px 20px -2px rgba(0, 0, 0, 0.1)",
+      "floating": "0 10px 40px -10px rgba(0, 0, 0, 0.2)",
+      "neon": "0 0 10px rgba(255, 100, 0, 0.5)"
+    },
+    "borders": {
+      "radius": "0.75rem",
+      "style": "1px solid var(--border)",
+      "active": "2px solid var(--primary)"
+    }
+  },
+  "layout_strategies": {
+    "marketing_page": {
+      "grid": "Bento Grid (Mode A: Tetris)",
+      "spacing": "Generous (p-8 to p-24)",
+      "alignment": "Asymmetrical, overlapping elements"
+    },
+    "dashboard": {
+      "grid": "High Density Grid (Mode B)",
+      "spacing": "Compact (p-4 to p-6)",
+      "alignment": "Strict grid, data-focused"
+    },
+    "mobile_app": {
+      "nav": "Bottom Navigation Bar (Sticky)",
+      "header": "Minimal, Sticky with Blur",
+      "content": "Single column, card-based feed"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-8 py-6 font-bold uppercase tracking-wide shadow-lg hover:shadow-xl transition-all active:scale-95",
+      "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/90 rounded-full px-6 py-4 font-medium shadow-md transition-all",
+      "ghost": "hover:bg-accent hover:text-accent-foreground rounded-lg px-4 py-2 font-medium transition-colors"
+    },
+    "cards": {
+      "vendor": "bg-card text-card-foreground rounded-xl overflow-hidden border border-border shadow-card hover:shadow-floating transition-all duration-300 group relative",
+      "feature": "bg-muted/50 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-muted/80 transition-colors"
+    },
+    "inputs": {
+      "default": "bg-input/50 border-transparent focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-lg h-12 px-4 transition-all"
+    }
+  },
+  "image_urls": {
+    "hero_background": {
+      "url": "https://images.unsplash.com/photo-1768511813696-fd35eba89d9e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzV8MHwxfHNlYXJjaHwxfHx2aWJyYW50JTIwc3RyZWV0JTIwZm9vZCUyMG1hcmtldCUyMG5pZ2h0fGVufDB8fHx8MTc3MDM5NzQ2MHww&ixlib=rb-4.1.0&q=85",
+      "description": "Vibrant night market with lanterns, perfect for hero section background with overlay.",
+      "category": "hero"
+    },
+    "vendor_action": {
+      "url": "https://images.unsplash.com/photo-1589553288887-3ee1f709e119?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwxfHxzdHJlZXQlMjBmb29kJTIwdmVuZG9yJTIwY29va2luZ3xlbnwwfHx8fDE3NzAzOTc0NTF8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Vendor preparing food, use for 'For Vendors' section.",
+      "category": "marketing"
+    },
+    "food_closeup_1": {
+      "url": "https://images.unsplash.com/photo-1741004420148-2bf843618ecd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwxfHxkZWxpY2lvdXMlMjBzdHJlZXQlMjBmb29kJTIwY2xvc2UlMjB1cHxlbnwwfHx8fDE3NzAzOTc0NjV8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Delicious bun close-up, use for featured items.",
+      "category": "content"
+    },
+    "food_closeup_2": {
+      "url": "https://images.unsplash.com/photo-1647563186842-64d898764d5e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwyfHxkZWxpY2lvdXMlMjBzdHJlZXQlMjBmb29kJTIwY2xvc2UlMjB1cHxlbnwwfHx8fDE3NzAzOTc0NjV8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Crepe close-up, use for featured items.",
+      "category": "content"
+    },
+    "community_eating": {
+      "url": "https://images.unsplash.com/photo-1637778138739-cd649774ca78?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwxfHxoYXBweSUyMGRpdmVyc2UlMjBzdHVkZW50cyUyMGVhdGluZyUyMHN0cmVldCUyMGZvb2R8ZW58MHx8fHwxNzcwMzk3NDU1fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Students eating on street, use for 'Community' or 'About' section.",
+      "category": "marketing"
+    }
+  },
+  "motion": {
+    "transitions": "transition-all duration-300 ease-out",
+    "hover_effects": "hover:-translate-y-1 hover:shadow-lg",
+    "page_load": "animate-in fade-in slide-in-from-bottom-4 duration-700",
+    "libraries": [
+      "framer-motion",
+      "lenis"
+    ]
+  },
+  "accessibility": {
+    "contrast_check": "Ensure text on primary color is white. Ensure text on background is dark grey (light mode) or off-white (dark mode).",
+    "focus_states": "focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+    "reduced_motion": "Respect prefers-reduced-motion media query."
+  },
+  "instructions_to_main_agent": {
+    "setup": [
+      "Install 'lenis' for smooth scrolling.",
+      "Install 'framer-motion' for animations.",
+      "Install 'lucide-react' for icons.",
+      "Update 'tailwind.config.js' with the provided color palette.",
+      "Add the Google Fonts import to 'index.css'."
+    ],
+    "implementation_rules": [
+      "Use the 'Bento Grid' layout for the landing page hero section.",
+      "Implement the 'Light/Dark' toggle immediately in the navbar.",
+      "Use 'Barlow Condensed' for all headings (h1-h6).",
+      "Use 'DM Sans' for all body text.",
+      "Ensure all images have 'alt' tags describing the food or scene.",
+      "Do NOT use generic 'Lorem Ipsum'. Use food-related placeholder text (e.g., 'Spicy Noodles', 'Best Tacos in Town').",
+      "For the Map view, use a custom marker style (e.g., a circular div with the primary color)."
+    ]
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. In frontend design, this creates what users call the 'AI slop' aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: 'transition: all'. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add '.App { text-align: center; }' in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯📚🎭🎬🎪🎉🎊🎁🎀🎂🍰🎈🎨🎰💰💵💳🏦💎🪙💸🤑📊📈📉💹🔢🏆🥇 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN",
+    "Prioritize using pre-existing components from src/components/ui when applicable",
+    "Create new components that match the style and conventions of existing components when needed",
+    "Examine existing components to understand the project's component patterns before creating new ones",
+    "Components MUST use named exports (export const ComponentName = ...)",
+    "Pages MUST use default exports (export default function PageName() {...})",
+    "Use 'sonner' for toasts. Sonner component are located in '/app/src/components/ui/sonner.tsx'"
+  ]
+}
