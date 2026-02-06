@@ -228,7 +228,7 @@ const Landing = () => {
               className="relative"
             >
               <img
-                src="https://images.unsplash.com/photo-1759430708780-d7cea0cc474e?w=600&h=500&fit=crop"
+                src="https://images.unsplash.com/photo-1673842396454-9c51ffe8c35d?w=600&h=500&fit=crop"
                 alt="Indian street food vendor"
                 className="rounded-2xl shadow-2xl"
               />
