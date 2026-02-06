@@ -410,7 +410,8 @@ async def create_vendor(vendor_data: VendorCreate, request: Request):
         {"$set": {"user_type": "vendor"}}
     )
     
-    del vendor_doc["_id"] if "_id" in vendor_doc else None
+    if "_id" in vendor_doc:
+        del vendor_doc["_id"]
     return vendor_doc
 
 @api_router.get("/vendors")
