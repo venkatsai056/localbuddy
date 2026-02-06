@@ -46,7 +46,7 @@ const Landing = () => {
         <div 
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1769019401093-38f564d6408a?w=1920&q=80')`
+            backgroundImage: `url('https://images.unsplash.com/photo-1760782065835-a6a5e06509c3?w=1920&q=80')`
           }}
         >
           <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-background/40" />
