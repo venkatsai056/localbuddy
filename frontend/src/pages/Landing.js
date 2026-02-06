@@ -228,8 +228,8 @@ const Landing = () => {
               className="relative"
             >
               <img
-                src="https://images.unsplash.com/photo-1589553288887-3ee1f709e119?w=600&h=500&fit=crop"
-                alt="Street food vendor cooking"
+                src="https://images.unsplash.com/photo-1759430708780-d7cea0cc474e?w=600&h=500&fit=crop"
+                alt="Indian street food vendor"
                 className="rounded-2xl shadow-2xl"
               />
               <div className="absolute -bottom-6 -left-6 bg-card rounded-xl p-4 shadow-lg border border-border">
