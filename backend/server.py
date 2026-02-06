@@ -371,7 +371,7 @@ async def update_user_type(request: Request):
 
 # ==================== VENDOR ROUTES ====================
 
-@api_router.post("/vendors", response_model=dict)
+@api_router.post("/vendors", response_model=dict, status_code=201)
 async def create_vendor(vendor_data: VendorCreate, request: Request):
     user = await get_current_user(request)
     
