@@ -678,6 +678,92 @@ def haversine_distance(lat1: float, lon1: float, lat2: float, lon2: float) -> fl
     
     return R * c
 
+# ==================== ADMIN ====================
+
+ADMIN_EMAIL = "paspuletivenkatasai@gmail.com"
+ADMIN_PHONE = "7995781862"
+ADMIN_PASSWORD_HASH = hash_password("Venkatasai@123")
+
+class AdminLogin(BaseModel):
+    email: EmailStr
+    password: str
+    phone: str
+
+def create_admin_token(email: str) -> str:
+    payload = {
+        "email": email,
+        "role": "admin",
+        "exp": datetime.now(timezone.utc) + timedelta(hours=24)
+    }
+    return jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALGORITHM)
+
+async def get_admin_user(request: Request) -> dict:
+    auth_header = request.headers.get("Authorization")
+    if not auth_header or not auth_header.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    token = auth_header.split(" ")[1]
+    try:
+        payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
+        if payload.get("role") != "admin":
+            raise HTTPException(status_code=403, detail="Not an admin")
+        return payload
+    except jwt.ExpiredSignatureError:
+        raise HTTPException(status_code=401, detail="Token expired")
+    except jwt.InvalidTokenError:
+        raise HTTPException(status_code=401, detail="Invalid token")
+
+@api_router.post("/admin/login")
+async def admin_login(creds: AdminLogin):
+    if creds.email != ADMIN_EMAIL:
+        raise HTTPException(status_code=401, detail="Invalid admin credentials")
+    if creds.phone != ADMIN_PHONE:
+        raise HTTPException(status_code=401, detail="Invalid admin credentials")
+    if not verify_password(creds.password, ADMIN_PASSWORD_HASH):
+        raise HTTPException(status_code=401, detail="Invalid admin credentials")
+    token = create_admin_token(creds.email)
+    return {"token": token, "email": creds.email, "role": "admin"}
+
+@api_router.get("/admin/dashboard")
+async def admin_dashboard(request: Request):
+    await get_admin_user(request)
+    
+    customers = await db.users.find({"user_type": {"$ne": "vendor"}}, {"_id": 0}).to_list(1000)
+    vendors_users = await db.users.find({"user_type": "vendor"}, {"_id": 0}).to_list(1000)
+    vendor_profiles = await db.vendors.find({}, {"_id": 0}).to_list(1000)
+    
+    vendor_map = {v["user_id"]: v for v in vendor_profiles}
+    
+    customer_list = []
+    for c in customers:
+        customer_list.append({
+            "user_id": c.get("user_id"),
+            "name": c.get("name"),
+            "email": c.get("email"),
+            "registered_at": c.get("created_at"),
+            "picture": c.get("picture")
+        })
+    
+    vendor_list = []
+    for v in vendors_users:
+        profile = vendor_map.get(v["user_id"], {})
+        vendor_list.append({
+            "user_id": v.get("user_id"),
+            "name": v.get("name"),
+            "email": v.get("email"),
+            "registered_at": v.get("created_at"),
+            "phone": profile.get("phone"),
+            "shop_name": profile.get("shop_name"),
+            "address": profile.get("address"),
+            "is_active": profile.get("is_active", False)
+        })
+    
+    return {
+        "customer_count": len(customer_list),
+        "vendor_count": len(vendor_list),
+        "customers": customer_list,
+        "vendors": vendor_list
+    }
+
 # ==================== ROOT ROUTE ====================
 
 @api_router.get("/")
