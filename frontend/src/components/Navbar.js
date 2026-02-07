@@ -9,7 +9,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Sun, Moon, Menu, X, MapPin, User, LogOut, Store, Heart, Settings } from 'lucide-react';
+import { Sun, Moon, Menu, X, MapPin, User, LogOut, Store, Heart, Settings, Shield } from 'lucide-react';
 import { useState } from 'react';
 
 export const Navbar = () => {
@@ -62,6 +62,14 @@ export const Navbar = () => {
                 My Shop
               </Link>
             )}
+            <Link 
+              to="/admin/login" 
+              className="text-muted-foreground hover:text-foreground font-medium transition-colors flex items-center gap-1"
+              data-testid="nav-admin"
+            >
+              <Shield className="w-4 h-4" />
+              Admin
+            </Link>
           </div>
 
           {/* Right side */}
@@ -203,6 +211,14 @@ export const Navbar = () => {
                   My Shop
                 </Link>
               )}
+              <Link 
+                to="/admin/login" 
+                className="px-3 py-2 rounded-lg hover:bg-muted font-medium flex items-center gap-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <Shield className="w-4 h-4" />
+                Admin
+              </Link>
             </div>
           </div>
         )}
